@@ -64,6 +64,8 @@ export function App(): ReactElement {
         security: currentUser.security,
         database: currentUser.database,
         table_load: currentUser.table_load,
+        relatorios: currentUser.relatorios ?? true,
+        gerencial: currentUser.gerencial,
       }
     : undefined
 
@@ -248,7 +250,7 @@ export function App(): ReactElement {
     }
   }, [securityCard])
 
-  // Atualiza permissões/módulos periodicamente enquanto logado.
+  // Atualiza permissï¿½es/mï¿½dulos periodicamente enquanto logado.
   useEffect(() => {
     if (!currentUser?.username) return
     const interval = window.setInterval(async () => {

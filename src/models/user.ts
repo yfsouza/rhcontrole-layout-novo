@@ -5,11 +5,13 @@ export type ModuleKey =
   | 'shift_schedule_and_vacation'
   | 'evaluation'
   | 'communication'
+  | 'gerencial'            // 👈 TEM que ter isso aqui
   | 'health_and_safety'
   | 'benefits'
-  | 'development'
+  | 'relatorios'
   | 'infrastructure'
   | 'security'
+  | 'development'
   | 'database'
   | 'table_load'
 
@@ -34,4 +36,6 @@ export type UserRegistration = {
   security?: string | boolean
   database?: string | boolean
   table_load?: string | boolean
+  relatorios?: string | boolean
+  gerencial?: string | boolean
 }

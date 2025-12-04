@@ -40,6 +40,7 @@ const Dashboard: React.FC<DashboardProps> = ({
       description: 'Gestão de talentos e novas contratações',
       icon: <Users className="w-5 h-5 text-white" />,
       color: 'bg-gradient-to-br from-pink-500 to-rose-600',
+      order: 10,
     },
     {
       key: 'payroll' as const,
@@ -47,6 +48,7 @@ const Dashboard: React.FC<DashboardProps> = ({
       description: 'Controle salarial e benefícios',
       icon: <FileText className="w-5 h-5 text-white" />,
       color: 'bg-gradient-to-br from-purple-500 to-indigo-600',
+      order: 20,
     },
     {
       key: 'training' as const,
@@ -54,6 +56,7 @@ const Dashboard: React.FC<DashboardProps> = ({
       description: 'Desenvolvimento e cursos corporativos',
       icon: <Award className="w-5 h-5 text-white" />,
       color: 'bg-gradient-to-br from-orange-400 to-red-500',
+      order: 30,
     },
     {
       key: 'shift_schedule_and_vacation' as const,
@@ -61,6 +64,7 @@ const Dashboard: React.FC<DashboardProps> = ({
       description: 'Gestão de tempo e ausências',
       icon: <Calendar className="w-5 h-5 text-white" />,
       color: 'bg-gradient-to-br from-yellow-400 to-orange-500',
+      order: 40,
     },
     {
       key: 'evaluation' as const,
@@ -68,6 +72,7 @@ const Dashboard: React.FC<DashboardProps> = ({
       description: 'Análise de desempenho individual',
       icon: <TrendingUp className="w-5 h-5 text-white" />,
       color: 'bg-gradient-to-br from-teal-400 to-emerald-600',
+      order: 50,
     },
     {
       key: 'communication' as const,
@@ -75,7 +80,17 @@ const Dashboard: React.FC<DashboardProps> = ({
       description: 'Mural e comunicados internos',
       icon: <MessageCircle className="w-5 h-5 text-white" />,
       color: 'bg-gradient-to-br from-blue-400 to-cyan-600',
+      order: 60,
     },
+    {
+      key: 'relatorios' as const,
+      title: 'Dashboard gerencial',
+      description: 'Relatórios e indicadores',
+      icon: <FileText className="w-5 h-5 text-white" />,
+      color: 'bg-gradient-to-br from-indigo-500 to-blue-600',
+      order: 65,
+    },
+
     {
       key: 'health_and_safety' as const,
       title: 'Saúde e Segurança',
@@ -89,7 +104,19 @@ const Dashboard: React.FC<DashboardProps> = ({
       description: 'Vale transporte, alimentação e saúde',
       icon: <Gift className="w-5 h-5 text-white" />,
       color: 'bg-gradient-to-br from-violet-400 to-purple-600',
+      order: 60,
     },
+    
+    {
+      key: 'gerencial' as const,
+      title: 'Gerencial',
+      description: 'Dashboard analitico',
+      icon: <Gift className="w-5 h-5 text-white" />,
+      color: 'bg-gradient-to-br from-red-400 to-pink-600',
+      order: 70,
+    },
+
+
   ]
 
   const techCards = [
@@ -133,7 +160,9 @@ const Dashboard: React.FC<DashboardProps> = ({
 
   const isAllowed = (key: ModuleKey) => !allowedModules || Boolean(allowedModules[key])
 
-  const visibleHrCards = hrCards.filter((card) => isAllowed(card.key))
+  const visibleHrCards = hrCards
+    .filter((card) => isAllowed(card.key))
+    .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
   const visibleTechCards = techCards.filter((card) => isAllowed(card.key))
 
   return (
